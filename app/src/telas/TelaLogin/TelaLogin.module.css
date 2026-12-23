@@ -1,0 +1,74 @@
+.tela {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #ffffff;
+}
+
+/* Tudo em uma coluna centralizada. A folga maior embaixo deixa o conjunto
+   um pouco acima do meio da tela. */
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px 24px 9vh;
+}
+
+.logo {
+  flex: none;
+  width: 184px;
+}
+
+.nome {
+  margin: 20px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.acao {
+  margin-top: 44px;
+}
+
+.acao[data-carregando='true'] {
+  visibility: hidden;
+}
+
+/* A altura mínima evita que a tela pule quando o aviso aparece. */
+.erro {
+  min-height: 2.7em;
+  max-width: 300px;
+  margin: 20px 0 0;
+  color: var(--cor-erro);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Celular deitado: falta altura, então os espaços encolhem. */
+@media (max-height: 480px) {
+  .conteudo {
+    padding-block: 12px;
+  }
+
+  .logo {
+    width: 132px;
+  }
+
+  .nome {
+    margin-top: 8px;
+  }
+
+  .acao {
+    margin-top: 16px;
+  }
+
+  .erro {
+    margin-top: 8px;
+  }
+}
