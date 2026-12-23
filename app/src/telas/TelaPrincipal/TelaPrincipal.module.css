@@ -1,0 +1,28 @@
+.tela {
+  container-type: size;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* A cena tem proporção fixa (400 x 470) e cresce até encostar na largura
+   ou na altura livre. Assim o desenho é o mesmo em qualquer celular. */
+.cena {
+  position: relative;
+  width: min(86cqw, 90cqh * 400 / 470, 480px);
+  aspect-ratio: 400 / 470;
+}
+
+.casa {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+}
+
+.controle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 34%;
+  transform: translateX(-50%);
+}

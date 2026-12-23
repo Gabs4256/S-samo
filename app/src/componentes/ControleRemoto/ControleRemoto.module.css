@@ -1,0 +1,90 @@
+.controle {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+.desenho {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.ondas {
+  fill: none;
+  stroke: var(--cor-tinta);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.corpo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease-out;
+}
+
+.carcaca {
+  fill: var(--cor-tinta);
+}
+
+.aro {
+  fill: none;
+  stroke: var(--cor-superficie);
+  stroke-width: 4;
+}
+
+.luz {
+  fill: #3a4149;
+  transition: fill 300ms;
+}
+
+.detalhe {
+  stroke: #3a4149;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.controle:active .corpo {
+  transform: scale(0.94);
+}
+
+/* Clicado: a luz acende na hora e as ondas saem uma a uma. */
+.controle[data-acionado='true'] .luz {
+  fill: var(--cor-luz);
+  filter: drop-shadow(0 0 8px var(--cor-luz));
+  transition: none;
+}
+
+.controle[data-acionado='true'] .aro {
+  stroke: var(--cor-luz);
+}
+
+.controle[data-acionado='true'] .ondas path {
+  stroke: var(--cor-destaque);
+  animation: propagar 700ms ease-out backwards;
+}
+
+.ondas path:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.ondas path:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@keyframes propagar {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corpo {
+    transition: none;
+  }
+
+  .controle[data-acionado='true'] .ondas path {
+    animation: none;
+  }
+}
