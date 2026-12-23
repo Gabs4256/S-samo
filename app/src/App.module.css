@@ -1,0 +1,10 @@
+/* A tela ocupa o que sobra e a barra fica sempre embaixo.
+   Os env(safe-area-...) desviam do notch e da barra de gestos do celular. */
+.app {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
