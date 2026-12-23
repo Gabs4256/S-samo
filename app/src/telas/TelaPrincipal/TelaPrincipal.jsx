@@ -1,7 +1,10 @@
 import { Casa } from '../../componentes/Casa/Casa.jsx'
 import { ControleRemoto } from '../../componentes/ControleRemoto/ControleRemoto.jsx'
 import { useAcionamento } from '../../hooks/useAcionamento.js'
+import { MODO_DEMONSTRACAO } from '../../servicos/portao.js'
 import estilos from './TelaPrincipal.module.css'
+
+const mensagemDeSucesso = MODO_DEMONSTRACAO ? 'Toque simulado' : 'Portão acionado'
 
 export function TelaPrincipal() {
   const { estado, erro, acionar } = useAcionamento()
@@ -18,12 +21,16 @@ export function TelaPrincipal() {
       </div>
 
       <p className="apenas-leitor" role="status">
-        {estado === 'acionado' ? 'Portão acionado' : ''}
+        {estado === 'acionado' ? mensagemDeSucesso : ''}
       </p>
 
-      <p className={estilos.erro} role="alert">
+      <p className={`${estilos.aviso} ${estilos.erro}`} role="alert">
         {erro}
       </p>
+
+      {MODO_DEMONSTRACAO && (
+        <p className={estilos.aviso}>Demonstração: o portão de verdade não é acionado.</p>
+      )}
     </main>
   )
 }

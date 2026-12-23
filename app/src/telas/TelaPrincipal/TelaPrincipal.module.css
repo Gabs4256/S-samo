@@ -7,7 +7,7 @@
 
 /* A cena tem proporção fixa (400 x 470) e cresce até encostar na largura
    ou na altura livre. Assim o desenho é o mesmo em qualquer celular.
-   Os 7.5rem guardam o espaço do aviso de erro. */
+   Os 7.5rem guardam o espaço do aviso. */
 .cena {
   position: relative;
   width: min(86cqw, (100cqh - 7.5rem) * 400 / 470, 480px);
@@ -28,17 +28,20 @@
   transform: translateX(-50%);
 }
 
-.erro {
+.aviso {
   position: absolute;
   right: 24px;
   bottom: 0;
   left: 24px;
   margin: 0;
-  color: var(--cor-erro);
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
+}
+
+.erro {
+  color: var(--cor-erro);
 }
 
 /* Celular deitado: falta altura e sobra largura, então o aviso vai para o lado. */
@@ -47,7 +50,7 @@
     width: min(86cqw, 90cqh * 400 / 470);
   }
 
-  .erro {
+  .aviso {
     top: 50%;
     bottom: auto;
     left: calc(50% + 45cqh);
