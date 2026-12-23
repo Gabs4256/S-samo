@@ -4,7 +4,7 @@ import { useAcionamento } from '../../hooks/useAcionamento.js'
 import estilos from './TelaPrincipal.module.css'
 
 export function TelaPrincipal() {
-  const { acionado, acionar } = useAcionamento()
+  const { estado, erro, acionar } = useAcionamento()
 
   return (
     <main className={estilos.tela}>
@@ -13,12 +13,16 @@ export function TelaPrincipal() {
       <div className={estilos.cena}>
         <Casa className={estilos.casa} />
         <div className={estilos.controle}>
-          <ControleRemoto acionado={acionado} aoClicar={acionar} />
+          <ControleRemoto estado={estado} aoClicar={acionar} />
         </div>
       </div>
 
       <p className="apenas-leitor" role="status">
-        {acionado ? 'Botão clicado' : ''}
+        {estado === 'acionado' ? 'Portão acionado' : ''}
+      </p>
+
+      <p className={estilos.erro} role="alert">
+        {erro}
       </p>
     </main>
   )

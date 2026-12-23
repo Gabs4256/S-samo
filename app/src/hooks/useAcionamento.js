@@ -1,26 +1,40 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { acionarPortao } from '../servicos/portao.js'
 
-const DURACAO_DA_LUZ_MS = 1500
+const DURACAO_DA_LUZ_MS = 2000
+
+const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms))
 
 /**
- * Guarda se o controle acabou de ser clicado.
- *
- * Por enquanto o clique é só visual: nada é enviado para a placa.
- * Quando a ESP32 estiver na nuvem, o envio do comando entra em `acionar`.
+ * Cuida do toque no controle.
+ * O estado passa por: parado -> enviando -> acionado (ou erro).
  */
 export function useAcionamento() {
-  const [acionado, setAcionado] = useState(false)
+  const [estado, setEstado] = useState('parado')
+  const [erro, setErro] = useState('')
+  const ocupado = useRef(false)
 
-  useEffect(() => {
-    if (!acionado) return
+  const acionar = useCallback(async () => {
+    // Ignora novos toques até terminar: dois pulsos seguidos fariam o
+    // portão abrir e parar.
+    if (ocupado.current) return
+    ocupado.current = true
 
-    const temporizador = setTimeout(() => setAcionado(false), DURACAO_DA_LUZ_MS)
-    return () => clearTimeout(temporizador)
-  }, [acionado])
+    setErro('')
+    setEstado('enviando')
 
-  // Com a luz ainda acesa, um novo toque não muda nada. Isso evita o
-  // clique duplo, que no portão de verdade mandaria abrir e parar.
-  const acionar = useCallback(() => setAcionado(true), [])
+    try {
+      await acionarPortao()
+      setEstado('acionado')
+      await esperar(DURACAO_DA_LUZ_MS)
+      setEstado('parado')
+    } catch (falha) {
+      setErro(falha.message)
+      setEstado('erro')
+    } finally {
+      ocupado.current = false
+    }
+  }, [])
 
-  return { acionado, acionar }
+  return { estado, erro, acionar }
 }

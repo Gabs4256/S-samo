@@ -7,6 +7,8 @@
   --cor-destaque: #1c9c5e;
   --cor-destaque-claro: #a3dbbe;
   --cor-luz: #22e07a;
+  --cor-erro: #b3261e;
+  --cor-luz-erro: #ff5449;
 
   color-scheme: light;
 }

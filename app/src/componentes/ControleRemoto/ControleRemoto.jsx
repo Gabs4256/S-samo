@@ -1,12 +1,12 @@
 import estilos from './ControleRemoto.module.css'
 
 /** Controle do portão. O controle inteiro é o botão clicável. */
-export function ControleRemoto({ acionado, aoClicar }) {
+export function ControleRemoto({ estado, aoClicar }) {
   return (
     <button
       type="button"
       className={estilos.controle}
-      data-acionado={acionado}
+      data-estado={estado}
       aria-label="Acionar o portão"
       onClick={aoClicar}
     >
